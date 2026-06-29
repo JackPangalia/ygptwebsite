@@ -85,13 +85,13 @@ export function ServicesStickyRotator({
             {safeSections.map((section) => (
               <article
                 key={section.n}
-                className="grid gap-5 py-7 md:grid-cols-[4.5rem_minmax(11rem,0.4fr)_minmax(18rem,1fr)] md:gap-x-12 md:gap-y-5 md:py-9"
+                className="services-row grid gap-5 py-7 md:grid-cols-[4.5rem_minmax(11rem,0.4fr)_minmax(18rem,1fr)] md:gap-x-12 md:gap-y-5 md:py-9"
               >
                 <div className="flex items-center justify-between gap-4 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--muted-ink)] md:block">
                   <span>[{section.n}]</span>
                   <span className="md:mt-3 md:block">{section.kicker}</span>
                 </div>
-                <h3 className="text-3xl font-light leading-none tracking-[-0.04em] text-[var(--text-on-ink)] md:text-[clamp(2rem,2.15vw,2.75rem)]">
+                <h3 className="text-3xl font-light leading-none tracking-[-0.04em] text-[var(--text-on-ink)] transition-colors duration-300 md:text-[clamp(2rem,2.15vw,2.75rem)]">
                   {section.title}
                 </h3>
                 <p className="max-w-[46ch] text-sm leading-6 text-[var(--muted-ink)] md:pt-2 md:text-base md:leading-7">
