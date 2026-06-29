@@ -25,6 +25,18 @@ export default function HomePage() {
     return () => io.disconnect();
   }, []);
 
+  useEffect(() => {
+    const onScroll = () => {
+      document.documentElement.classList.toggle(
+        "is-scrolled",
+        window.scrollY > 48
+      );
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
     <>
       <SiteHeader />
@@ -38,7 +50,7 @@ export default function HomePage() {
             <span>Studio — Centonis</span>
           </div>
           <h1 className="hero-lockup__title">
-            Websites and software that do the work.
+            Websites and software that <em>do the work</em>.
           </h1>
           <p className="hero-lockup__copy">
             A design and engineering studio building high-performance websites, intelligent chatbots, and custom software for ambitious brands.
@@ -56,61 +68,19 @@ export default function HomePage() {
 
       <ServicesShowcase />
 
-      <section
-        id="selected-work"
-        style={{
-          position: "relative",
-          width: "100%",
-          overflow: "hidden",
-          background: "var(--ink)",
-          color: "var(--text-on-ink)",
-          padding: `clamp(4rem, 10vh, 8rem) 0 clamp(6rem, 12vh, 9rem)`,
-        }}
-      >
-        <div
-          style={{
-            position: "absolute",
-            maxWidth: "var(--page-max)",
-            margin: "0 auto",
-            top: "clamp(1.75rem, 6vh, 3rem)",
-            left: 0,
-            right: 0,
-            padding: `0 var(--gutter)`,
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "baseline",
-            fontFamily: "var(--mono)",
-            fontSize: "11px",
-            letterSpacing: "0.1em",
-            textTransform: "uppercase",
-            color: "var(--muted-ink)",
-            pointerEvents: "none",
-          }}
-        >
+      <section id="selected-work" className="work-section">
+        <div className="showcase-section__rail">
           <span>[ 02 / 05 ]</span>
           <span>Work — Selected launches</span>
         </div>
 
-        <div
-          className="mx-auto max-w-[var(--page-max)]"
-          style={{ padding: `0 var(--gutter)` }}
-        >
-          <div
-            className="flex flex-col gap-8 reveal"
-            style={{ maxWidth: "36rem", marginBottom: "clamp(42px, 7vw, 78px)" }}
-          >
-            <div style={{ fontFamily: "var(--mono)", color: "var(--muted-ink)", fontSize: "0.75rem", letterSpacing: "0.2em" }}>[ Work ]</div>
-            <h2
-              className="text-balance text-3xl font-light tracking-tight sm:text-5xl md:text-6xl lg:text-7xl"
-              style={{
-                margin: 0,
-                maxWidth: "14ch",
-                lineHeight: 0.98,
-              }}
-            >
+        <div className="container">
+          <div className="work-section__intro flex flex-col gap-8 reveal">
+            <div className="showcase-section__eyebrow">[ Work ]</div>
+            <h2 className="work-section__title text-balance text-3xl font-light tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
               A closer look at what the work becomes.
             </h2>
-            <p style={{ color: "var(--muted-ink)", fontSize: "1.0625rem", lineHeight: 1.6, maxWidth: "28rem", margin: 0 }}>
+            <p className="showcase-section__copy">
               Real screens from recent sites, presented as live surfaces instead
               of flat thumbnails.
             </p>
@@ -126,7 +96,7 @@ export default function HomePage() {
       <BlogsShowcase />
 
       {/* ── VENTURES ── */}
-      <section id="ventures">
+      <section id="ventures" className="ventures-section">
         <div className="container">
           <div className="section-header">
             <div className="num">[ 05 / 05 ]</div>
@@ -136,7 +106,7 @@ export default function HomePage() {
             <div className="reveal">
               <div className="eyebrow" style={{ marginBottom: "20px" }}>[ Ventures ]</div>
               <div className="ventures-title ventures-title--sm">
-                We also build our own.
+                We also build <em>our own</em>.
               </div>
             </div>
             <div className="ventures-body reveal reveal-delay-1">
@@ -156,7 +126,7 @@ export default function HomePage() {
         <div className="container">
           <div className="contact-eyebrow eyebrow reveal">[ Contact ]</div>
           <div className="contact-big reveal">
-            Have something worth building?
+            Have something worth <em>building</em>?
           </div>
           <div className="contact-row reveal reveal-delay-1">
             <a

@@ -72,6 +72,11 @@ const SmoothScrollHeroInner: React.FC<SmoothScrollHeroInnerProps> = ({
           <div className="smooth-hero-stage">
             <div className="smooth-hero-content">{children}</div>
           </div>
+          <div className="hero-scroll-cue" aria-hidden="true">
+            <span className="hero-scroll-cue__line" />
+            <span>Scroll</span>
+            <span className="hero-scroll-cue__dot" />
+          </div>
         </div>
       ) : null}
     </div>
